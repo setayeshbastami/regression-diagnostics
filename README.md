@@ -120,12 +120,16 @@ The residuals have heavy tails, and a few observations have a large influence on
 
 ## How to run
 
+**Google Colab:** [open the notebook in Colab](https://colab.research.google.com/github/setayeshbastami/regression-diagnostics/blob/main/regression_diagnostics.ipynb) and run all cells. The data is read from this repository.
+
+**Locally:**
+
 ```bash
 pip install -r requirements.txt
 jupyter notebook regression_diagnostics.ipynb
 ```
 
-Run all cells from the top. The notebook reads the data from `data/` and rewrites the files in `outputs/`.
+Run all cells from the top. The notebook rewrites the files in `outputs/`.
 
 ## Tools
 
