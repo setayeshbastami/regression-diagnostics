@@ -82,6 +82,10 @@ The residuals have heavy tails, and a few observations have a large influence on
 6. **Improved model:** interaction term, removal of influential points, and a before/after comparison
 7. **Model selection:** forward, backward and stepwise selection, and the final model
 
+## Report
+
+The written report is in [`report/report.pdf`](report/report.pdf).
+
 ## Repository structure
 
 ```
@@ -89,6 +93,8 @@ The residuals have heavy tails, and a few observations have a large influence on
 ├── data/
 │   └── project_regression_diagnostics_data.csv   # dataset
 ├── outputs/                                      # tables written by the notebook
+├── report/
+│   └── report.pdf                                # written report
 ├── images/                                       # figures used in this README
 └── requirements.txt
 ```
