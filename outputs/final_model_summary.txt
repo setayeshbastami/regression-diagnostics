@@ -1,0 +1,29 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.632
+Model:                            OLS   Adj. R-squared:                  0.625
+Method:                 Least Squares   F-statistic:                     83.95
+Date:                Wed, 30 Dec 2026   Prob (F-statistic):           4.96e-51
+Time:                        11:13:02   Log-Likelihood:                -428.43
+No. Observations:                 250   AIC:                             868.9
+Df Residuals:                     244   BIC:                             890.0
+Df Model:                           5                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept      2.9619      0.088     33.501      0.000       2.788       3.136
+x1             1.5739      0.254      6.199      0.000       1.074       2.074
+x2            -0.9662      0.262     -3.693      0.000      -1.482      -0.451
+x3             0.6884      0.096      7.207      0.000       0.500       0.876
+x5             0.9223      0.075     12.355      0.000       0.775       1.069
+x3:x5          0.8298      0.084      9.896      0.000       0.665       0.995
+==============================================================================
+Omnibus:                        5.025   Durbin-Watson:                   1.361
+Prob(Omnibus):                  0.081   Jarque-Bera (JB):                3.202
+Skew:                          -0.074   Prob(JB):                        0.202
+Kurtosis:                       2.466   Cond. No.                         5.59
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.

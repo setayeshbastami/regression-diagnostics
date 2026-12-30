@@ -1,9 +1,17 @@
 # Multiple Linear Regression Diagnostics
 
 A regression model can look fine in its summary table and still break its own assumptions.
-This project fits a multiple linear regression model in Python, tests its assumptions, and uses the results to build a better model.
+This project fits a multiple linear regression model in Python, tests its assumptions, uses the results to build a better model, and selects the final model with forward, backward and stepwise selection.
 
 It was the second project of the **Regression** course at Amirkabir University of Technology (Fall 2025).
+
+## Final model
+
+```
+y = 2.962 + 1.574·x1 − 0.966·x2 + 0.688·x3 + 0.922·x5 + 0.830·(x3·x5)
+```
+
+R² = 0.632, adjusted R² = 0.625, fitted to 250 observations. All terms are significant (p < 0.001).
 
 ## Key results
 
@@ -30,9 +38,19 @@ The two models above use different samples, so their AIC and BIC values are not 
 | All 260 observations | 0.348 | 0.478 | 1151.8 | 1096.2 |
 | 250 observations | 0.485 | 0.633 | 953.2 | 870.7 |
 
+### Model selection
+
+Forward selection, backward elimination and stepwise selection (based on p-values) all lead to the same model, with or without the influential points: `x4` is dropped and every other term stays.
+
+| 250 observations | R² | Adjusted R² | AIC | BIC |
+|---|---|---|---|---|
+| Improved model (with `x4`) | 0.633 | 0.624 | 870.7 | 895.4 |
+| **Final model (without `x4`)** | 0.632 | 0.625 | 868.9 | 890.0 |
+
 ### Limitations
 
-- Positive autocorrelation remains in the residuals of the improved model. The same predictors stay significant with autocorrelation-robust (HAC) standard errors, but a model with a time structure would be a natural next step.
+- Positive autocorrelation remains in the residuals of the improved and final models. In the improved model, the same predictors stay significant with autocorrelation-robust (HAC) standard errors, but a model with a time structure would be a natural next step.
+- The terms were selected and tested on the same data, so the final p-values are somewhat optimistic.
 - All measures are in-sample, and part of the improvement comes from removing the points with the largest errors.
 
 ## Diagnostic plots of the baseline model
@@ -62,6 +80,7 @@ The residuals have heavy tails, and a few observations have a large influence on
 4. **Linear contrasts:** three tests on combinations of coefficients
 5. **Diagnostics:** independence, normality, multicollinearity, influential points and constant variance
 6. **Improved model:** interaction term, removal of influential points, and a before/after comparison
+7. **Model selection:** forward, backward and stepwise selection, and the final model
 
 ## Repository structure
 
@@ -95,7 +114,9 @@ The residuals have heavy tails, and a few observations have a large influence on
 | `summary_comparison.csv` | Fit measures before and after |
 | `same_sample_comparison.csv` | Effect of each fix on its own |
 | `assumption_tests.csv` | Assumption tests before and after |
-| `improved_model_summary.txt` | Full summary of the improved model |
+| `model_selection_steps.csv` | Every step of the three selection methods |
+| `final_model_comparison.csv` | Improved model against final model |
+| `improved_model_summary.txt`, `final_model_summary.txt` | Full model summaries |
 
 ## How to run
 
